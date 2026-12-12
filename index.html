@@ -1,486 +1,1794 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="VOXZ is a Premium Website Development Studio. Premium Design. Affordable Price. Liquid Glass digital experiences.">
-    <title>VOXZ — Premium Design. Affordable Price.</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>VOXZ — Premium Digital Studio | Liquid Glass Experience</title>
+  <meta name="description" content="VOXZ — Premium, Digital, Modern, Design. Affordable Price. Studio pengembangan website modern oleh Nauval Satria Fahreza." />
 
-    <!-- Google Fonts: Inter & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Plus Jakarta Sans & Inter untuk tipografi tebal & tipis khas studio premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Three.js for Subtle White/Silver Water-Glass 3D Sculpture -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        voxz: {
-                            snow: '#F8FAFC',
-                            mist: '#F1F5F9',
-                            silver: '#CBD5E1',
-                            slate: '#475569',
-                            ink: '#0F172A',
-                        }
-                    }
-                }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            voxz: {
+              ink: '#0F172A',
+              slate: '#334155',
+              muted: '#64748B',
+              pearl: '#F8FAFC',
+              silver: '#E2E8F0',
+              ice: '#EFF6FF',
             }
+          }
         }
-    </script>
+      }
+    };
+  </script>
 
-    <style>
-        :root {
-            --bg-base: #f4f6f9;
-            --bg-surface: rgba(255, 255, 255, 0.62);
-            --border-crystal: rgba(255, 255, 255, 0.88);
-            --border-silver: rgba(148, 163, 184, 0.35);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-        }
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 4px 16px -2px rgba(148, 163, 184, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --glass-shadow-hover: 0 28px 64px -12px rgba(15, 23, 42, 0.13), 0 8px 24px -4px rgba(148, 163, 184, 0.2), inset 0 2px 2px rgba(255, 255, 255, 1);
+    }
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        body {
-            background: radial-gradient(circle at 15% 10%, #ffffff 0%, #eef2f6 45%, #e2e8f0 100%);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            margin: 0;
-            min-height: 100vh;
-            padding-bottom: 112px;
-        }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #f6f8fb;
+      color: #0f172a;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-        ::-webkit-scrollbar {
-            width: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+    /* Ambient Liquid Water Canvas Background */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 15% 15%, #ffffff 0%, #f1f5f9 45%, #e6eef8 100%);
+    }
 
-        .silver-chrome-text {
-            background: linear-gradient(
-                125deg,
-                #0f172a 0%,
-                #475569 24%,
-                #0f172a 48%,
-                #64748b 72%,
-                #0f172a 100%
-            );
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: chromeSweep 7s linear infinite;
-        }
+    .liquid-orb {
+      position: absolute;
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      filter: blur(55px);
+      opacity: 0.85;
+      will-change: transform, border-radius;
+      animation: morphOrb 18s ease-in-out infinite alternate;
+    }
 
-        @keyframes chromeSweep {
-            to {
-                background-position: 220% center;
-            }
-        }
+    .orb-1 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -12%;
+      left: -10%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(219, 234, 254, 0.75) 60%, rgba(226, 232, 240, 0.6) 100%);
+    }
 
-        .water-glass {
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.78) 0%,
-                rgba(248, 250, 252, 0.48) 100%
-            );
-            backdrop-filter: blur(22px) saturate(160%);
-            -webkit-backdrop-filter: blur(22px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.92);
-            box-shadow:
-                0 18px 45px -12px rgba(15, 23, 42, 0.08),
-                0 4px 16px -4px rgba(148, 163, 184, 0.16),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-                inset 0 -1px 1px rgba(203, 213, 225, 0.35);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.35s ease;
-        }
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: 5%;
+      right: -12%;
+      background: linear-gradient(225deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.7) 55%, rgba(203, 213, 225, 0.5) 100%);
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
 
-        .water-glass::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 70%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.72),
-                transparent
-            );
-            transform: skewX(-22deg);
-            transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            pointer-events: none;
-            z-index: 2;
-        }
+    .orb-3 {
+      width: 36vw;
+      height: 36vw;
+      max-width: 460px;
+      max-height: 460px;
+      top: 42%;
+      left: 32%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.4) 100%);
+      animation-delay: -11s;
+      animation-duration: 25s;
+    }
 
-        .water-glass:hover::before {
-            left: 165%;
-        }
+    @keyframes morphOrb {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      }
+      50% {
+        transform: translate3d(3%, -4%, 0) rotate(6deg) scale(1.04);
+        border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%;
+      }
+      100% {
+        transform: translate3d(-3%, 3%, 0) rotate(-5deg) scale(0.98);
+        border-radius: 36% 64% 52% 48% / 40% 38% 62% 60%;
+      }
+    }
 
-        .water-glass:hover {
-            transform: translateY(-5px);
-            border-color: #ffffff;
-            box-shadow:
-                0 26px 55px -14px rgba(15, 23, 42, 0.13),
-                0 8px 24px -6px rgba(148, 163, 184, 0.24),
-                inset 0 2px 2px #ffffff;
-        }
+    /* Core Liquid Glass Surface */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.45s ease;
+    }
 
-        .water-glass-popular {
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.92) 0%,
-                rgba(241, 245, 249, 0.72) 100%
-            );
-            border: 1.5px solid #ffffff;
-            box-shadow:
-                0 28px 65px -12px rgba(15, 23, 42, 0.14),
-                0 0 0 1px rgba(148, 163, 184, 0.28),
-                inset 0 2px 3px #ffffff;
-        }
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.2) 45%, rgba(203,213,225,0.55) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
 
-        .btn-liquid-primary {
-            background: linear-gradient(135deg, #0f172a 0%, #334155 52%, #0f172a 100%);
-            background-size: 200% auto;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow:
-                0 12px 28px -6px rgba(15, 23, 42, 0.32),
-                inset 0 1px 1px rgba(255, 255, 255, 0.35);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    /* Specular Light Reflection Sweep */
+    .liquid-glass::after {
+      content: '';
+      position: absolute;
+      top: -120%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%);
+      pointer-events: none;
+      opacity: 0.7;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
 
-        .btn-liquid-primary:hover {
-            background-position: right center;
-            transform: translateY(-2px) scale(1.015);
-            box-shadow:
-                0 18px 36px -8px rgba(15, 23, 42, 0.42),
-                inset 0 1px 2px rgba(255, 255, 255, 0.55);
-        }
+    .liquid-glass-interactive:hover {
+      background: var(--glass-bg-strong);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-4px);
+    }
 
-        .btn-liquid-glass {
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            box-shadow:
-                0 8px 20px -6px rgba(15, 23, 42, 0.08),
-                inset 0 1px 1px #ffffff;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    /* Squircle / Organic iOS Liquid Corners */
+    .squircle-xl {
+      border-radius: 32px;
+    }
+    .squircle-lg {
+      border-radius: 24px;
+    }
+    .squircle-pill {
+      border-radius: 9999px;
+    }
 
-        .btn-liquid-glass:hover {
-            background: rgba(255, 255, 255, 0.96);
-            transform: translateY(-2px);
-            box-shadow:
-                0 14px 28px -8px rgba(15, 23, 42, 0.14),
-                inset 0 1px 2px #ffffff;
-        }
+    /* Floating Water Droplet / Blob Frame */
+    .liquid-droplet-shape {
+      border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+      animation: dropletWave 9s ease-in-out infinite alternate;
+    }
 
-        .liquid-orb {
-            position: fixed;
-            border-radius: 9999px;
-            pointer-events: none;
-            z-index: 0;
-            filter: blur(90px);
-            animation: orbDrift 18s ease-in-out infinite alternate;
-        }
+    @keyframes dropletWave {
+      0% { border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%; }
+      50% { border-radius: 52% 48% 44% 56% / 42% 54% 46% 58%; }
+      100% { border-radius: 46% 54% 56% 44% / 54% 46% 54% 46%; }
+    }
 
-        @keyframes orbDrift {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(28px, -22px) scale(1.06); }
-            100% { transform: translate(-20px, 18px) scale(0.96); }
-        }
+    /* Silver Chrome Shimmer Text for VOXZ */
+    .voxz-chrome-text {
+      background: linear-gradient(110deg, #0f172a 15%, #475569 35%, #94a3b8 48%, #ffffff 50%, #64748b 53%, #0f172a 75%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: silverSweep 4.5s linear infinite;
+    }
 
-        #voxz-intro-splash {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef2f6 55%, #dbe3ec 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 0.85s ease;
-        }
+    @keyframes silverSweep {
+      0% { background-position: 200% center; }
+      100% { background-position: -40% center; }
+    }
 
-        #voxz-intro-splash.splash-exit {
-            opacity: 0;
-            transform: scale(1.04);
-            visibility: hidden;
-            pointer-events: none;
-        }
+    /* 6-Second Splash Screen Liquid Merge Loader (No Thin Progress Bar) */
+    #voxz-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.94) 60%, rgba(226, 232, 240, 0.95) 100%);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s ease;
+    }
 
-        .intro-logo-float {
-            animation: introFloat 3.6s ease-in-out infinite,
-                       introLogoArrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+    #voxz-splash.splash-exit {
+      opacity: 0;
+      transform: scale(1.06);
+      filter: blur(18px);
+      pointer-events: none;
+    }
 
-        @keyframes introFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-9px) rotate(0.5deg); }
-        }
+    /* Liquid Merge Droplets (Gooey SVG Filter) */
+    .liquid-merge-stage {
+      filter: url(#liquid-goo);
+      position: relative;
+      width: 220px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        @keyframes introLogoArrive {
-            0% {
-                opacity: 0;
-                transform: scale(0.84) translateY(18px);
-                filter: blur(14px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-                filter: blur(0px);
-            }
-        }
+    .merge-drop {
+      position: absolute;
+      background: linear-gradient(145deg, #ffffff 0%, #cbd5e1 65%, #94a3b8 100%);
+      border-radius: 50%;
+      box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.95), 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
 
-        .logo-liquid-wave {
-            animation: liquidCoalesce 5.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            transform-origin: center bottom;
-        }
+    .drop-center {
+      width: 68px;
+      height: 68px;
+      animation: centerPulse 3s ease-in-out infinite;
+    }
 
-        @keyframes liquidCoalesce {
-            0% { transform: translateY(96px) scaleY(0.85); }
-            35% { transform: translateY(52px) scaleY(1.06); }
-            70% { transform: translateY(20px) scaleY(0.98); }
-            100% { transform: translateY(0px) scaleY(1); }
-        }
+    .drop-left {
+      width: 42px;
+      height: 42px;
+      animation: mergeLeft 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
 
-        .intro-step-1 {
-            opacity: 0;
-            animation: fadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
-        }
-        .intro-step-2 {
-            opacity: 0;
-            animation: fadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
-        }
-        .intro-step-3 {
-            opacity: 0;
-            animation: fadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 2.1s forwards;
-        }
+    .drop-right {
+      width: 42px;
+      height: 42px;
+      animation: mergeRight 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
 
-        @keyframes fadeSlideUp {
-            0% { opacity: 0; transform: translateY(16px); filter: blur(4px); }
-            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-        }
+    @keyframes mergeLeft {
+      0%, 100% { transform: translateX(-56px) scale(0.85); }
+      50% { transform: translateX(-10px) scale(1.12); }
+    }
 
-        .typewriter-cursor::after {
-            content: '|';
-            display: inline-block;
-            margin-left: 2px;
-            color: #0f172a;
-            font-weight: 600;
-            animation: cursorBlink 0.75s step-end infinite;
-        }
+    @keyframes mergeRight {
+      0%, 100% { transform: translateX(56px) scale(0.85); }
+      50% { transform: translateX(10px) scale(1.12); }
+    }
 
-        @keyframes cursorBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
+    @keyframes centerPulse {
+      0%, 100% { transform: scale(0.95) rotate(0deg); border-radius: 46% 54% 50% 50% / 50% 46% 54% 50%; }
+      50% { transform: scale(1.18) rotate(180deg); border-radius: 54% 46% 48% 52% / 48% 54% 46% 52%; }
+    }
 
-        .page-view {
-            display: none;
-            opacity: 0;
-            transform: translateY(18px) scale(0.99);
-            filter: blur(6px);
-            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    .splash-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
 
-        .page-view.page-active {
-            display: block;
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            filter: blur(0px);
-        }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
 
-        .page-view.page-leaving {
-            display: block;
-            opacity: 0;
-            transform: translateY(-14px) scale(0.99);
-            filter: blur(6px);
-        }
+    /* Page Transition Animations */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.99);
+      filter: blur(8px);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        .stagger-item {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    .page-section.active {
+      display: block;
+    }
 
-        .stagger-item.is-shown {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .page-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
 
-        .float-mockup {
-            animation: floatMockup 5.5s ease-in-out infinite;
-        }
+    .page-section.leaving {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.985);
+      filter: blur(10px);
+    }
 
-        @keyframes floatMockup {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
+    /* Scroll Reveal Stagger */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        .tilt-card {
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        .bottom-dock {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            box-shadow:
-                0 20px 50px -10px rgba(15, 23, 42, 0.16),
-                0 4px 16px -4px rgba(148, 163, 184, 0.22),
-                inset 0 1.5px 1px #ffffff;
-        }
+    /* Typing Cursor Effect */
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: #64748b;
+      font-weight: 300;
+      animation: blinkCursor 0.8s steps(2, start) infinite;
+    }
 
-        .dock-item {
-            position: relative;
-            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    @keyframes blinkCursor {
+      to { visibility: hidden; }
+    }
 
-        .dock-item.active {
-            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-            color: #ffffff;
-            box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.35);
-            transform: translateY(-2px);
-        }
+    /* 3D Tilt Card Perspective */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
 
-        .dock-item:not(.active):hover {
-            background: rgba(255, 255, 255, 0.85);
-            color: #0f172a;
-        }
+    /* Mockup Floating Animation */
+    .mockup-float {
+      animation: mockupBob 6s ease-in-out infinite;
+    }
+    .mockup-float-delayed {
+      animation: mockupBob 7s ease-in-out 1.5s infinite;
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-            .float-mockup, .intro-logo-float, .liquid-orb {
-                animation: none !important;
-            }
-        }
-    </style>
+    @keyframes mockupBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.6deg); }
+    }
+
+    /* Bottom Dock Active Pill */
+    .nav-item {
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.12), inset 0 1px 1px #ffffff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body class="antialiased selection:bg-slate-900 selection:text-white">
 
-    <!-- Ambient Soft White & Silver Water-Glass Orbs -->
-    <div class="liquid-orb w-[380px] h-[380px] bg-white/90 -top-24 -left-20"></div>
-    <div class="liquid-orb w-[440px] h-[440px] bg-slate-300/45 top-1/3 -right-28" style="animation-delay: -5s;"></div>
-    <div class="liquid-orb w-[400px] h-[400px] bg-white/80 bottom-12 left-1/4" style="animation-delay: -10s;"></div>
+  <!-- SVG Filter untuk Efek Liquid Glass Menyatu (Gooey Water Physics) -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="liquid-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
 
-    <!-- =====================================================================
-         1. 6-SECOND LIQUID GLASS LOGO SPLASH SCREEN (COALESCING LOGO LOADER)
-    ====================================================================== -->
-    <div id="voxz-intro-splash" role="dialog" aria-label="VOXZ Welcome Animation">
-        <div class="max-w-lg w-full text-center relative z-10">
-            <div class="intro-logo-float inline-block water-glass rounded-[2.25rem] px-9 py-8 sm:px-14 sm:py-10 mb-8">
-                <div class="relative inline-block">
-                    <svg class="w-52 sm:w-72 h-auto mx-auto drop-shadow-[0_12px_26px_rgba(15,23,42,0.16)]" viewBox="0 0 360 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="splashSilverGrad" x1="0" y1="0" x2="360" y2="90" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0F172A"/>
-                                <stop offset="28%" stop-color="#64748B"/>
-                                <stop offset="52%" stop-color="#0F172A"/>
-                                <stop offset="78%" stop-color="#475569"/>
-                                <stop offset="100%" stop-color="#0F172A"/>
-                            </linearGradient>
+  <!-- Ambient Liquid Water Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
 
-                            <linearGradient id="specularSweepGrad" x1="-180" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                                <stop offset="50%" stop-color="rgba(255,255,255,0.92)"/>
-                                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-                                <animate attributeName="x1" from="-180" to="380" dur="2.6s" repeatCount="indefinite"/>
-                                <animate attributeName="x2" from="0" to="560" dur="2.6s" repeatCount="indefinite"/>
-                            </linearGradient>
+  <!-- =========================================================
+       SPLASH SCREEN PEMBUKA (TEPAT 6 DETIK - LIQUID MERGE)
+       ========================================================= -->
+  <div id="voxz-splash" role="dialog" aria-label="Welcome to VOXZ">
+    <div class="max-w-lg mx-auto px-6 text-center flex flex-col items-center">
+      <!-- Liquid Merge Animation (Bukan garis loading tipis) -->
+      <div class="liquid-merge-stage mb-2" aria-hidden="true">
+        <div class="merge-drop drop-left"></div>
+        <div class="merge-drop drop-center"></div>
+        <div class="merge-drop drop-right"></div>
+      </div>
 
-                            <clipPath id="voxzLogoClip">
-                                <path d="M22 18H44L62 56L80 18H102L71 74H53L22 18Z"/>
-                                <path d="M148 16C174 16 192 28 192 46C192 64 174 76 148 76C122 76 104 64 104 46C104 28 122 16 148 16ZM148 31C133 31 124 37 124 46C124 55 133 61 148 61C163 61 172 55 172 46C172 37 163 31 148 31Z"/>
-                                <path d="M202 18H226L242 37L258 18H282L254 46L284 74H260L242 54L224 74H200L230 46L202 18Z"/>
-                                <path d="M292 18H352V31L316 60H353V74H290V61L326 32H292V18Z"/>
-                            </clipPath>
-                        </defs>
-
-                        <g clip-path="url(#voxzLogoClip)">
-                            <rect x="0" y="0" width="360" height="90" fill="rgba(148, 163, 184, 0.24)"/>
-                            <g class="logo-liquid-wave">
-                                <path d="M-20 12 Q 45 2, 110 12 T 240 12 T 380 12 L 380 96 L -20 96 Z" fill="url(#splashSilverGrad)"/>
-                            </g>
-                            <rect x="0" y="0" width="360" height="90" fill="url(#specularSweepGrad)"/>
-                        </g>
-                    </svg>
-                </div>
-                <div class="mt-3 text-[10px] sm:text-xs font-semibold tracking-[0.32em] uppercase text-slate-500">
-                    PREMIUM DESIGN. AFFORDABLE PRICE.
-                </div>
-            </div>
-
-            <div class="space-y-3 px-2">
-                <p class="intro-step-1 text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-slate-500" data-i18n="intro_welcome">
-                    Welcome to VOXZ
-                </p>
-                <h2 class="intro-step-2 font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="intro_greeting">
-                    Halo, selamat datang di VOXZ.
-                </h2>
-                <p class="intro-step-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto" data-i18n="intro_sub">
-                    Tempat di mana kreativitas, teknologi, dan desain bertemu untuk menciptakan pengalaman digital yang luar biasa.
-                </p>
-            </div>
-
-            <div class="mt-7">
-                <button type="button" id="skip-intro-btn" class="text-xs font-medium text-slate-500 hover:text-slate-900 transition underline underline-offset-4" data-i18n="intro_skip">
-                    Masuk Sekarang
-                </button>
-            </div>
+      <!-- Floating Liquid Glass Brand Capsule -->
+      <div class="splash-float liquid-glass squircle-xl px-10 py-6 mb-7 border border-white">
+        <div class="flex items-center justify-center gap-3">
+          <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-slate-400 to-white shadow-inner"></span>
+          <h1 class="text-5xl sm:text-6xl font-black tracking-[0.22em] voxz-chrome-text select-none">
+            VOXZ
+          </h1>
+          <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-slate-400 to-white shadow-inner"></span>
         </div>
-    </div>
+        <p class="text-[11px] font-medium tracking-[0.32em] text-slate-400 uppercase mt-2">
+          Liquid Glass Digital Studio
+        </p>
+      </div>
 
-    <!-- =====================================================================
-         2. TOP GLASS HEADER (VOXZ LOGO + LANGUAGE SWITCHER ID/EN + DOWNLOAD)
-    ====================================================================== -->
-    <header class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2">
-        <div class="max-w-7xl mx-auto water-glass rounded-2xl sm:rounded-full px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Brand Identity -->
-            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 focus:outline-none group">
-                <svg class="w-24 sm:w-28 h-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 360 90" fill="none" xmlns="http://www.w3.
+      <!-- Welcome Texts -->
+      <p id="splash-welcome-tag" class="text-xs font-semibold uppercase tracking-[0.26em] text-slate-500 mb-2 opacity-0 transition-opacity duration-700">
+        Welcome to VOXZ
+      </p>
+      <h2 id="splash-greeting-title" class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 opacity-0 transition-all duration-700 translate-y-2">
+        Halo, selamat datang di VOXZ.
+      </h2>
+      <p id="splash-greeting-sub" class="text-sm sm:text-base font-light text-slate-600 leading-relaxed max-w-md opacity-0 transition-all duration-700 translate-y-2">
+        Tempat di mana kreativitas, teknologi, dan desain bertemu untuk menciptakan pengalaman digital yang luar biasa.
+      </p>
+
+      <!-- Subtle Skip Button (Tetap auto-selesai tepat 6 detik) -->
+      <button onclick="finishSplash()" class="mt-8 text-xs font-medium text-slate-400 hover:text-slate-700 transition-colors px-4 py-2 rounded-full">
+        <span data-i18n="splash_skip">Masuk sekarang →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP FLOATING HEADER (BRAND + LANGUAGE SWITCHER)
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Pill -->
+      <button onclick="navigateTo('home')" class="pointer-events-auto liquid-glass squircle-pill px-4 py-2.5 flex items-center gap-2.5 hover:scale-[1.02] active:scale-[0.98] transition-transform">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-white via-slate-100 to-slate-300 border border-white shadow-sm flex items-center justify-center">
+          <span class="font-black text-xs text-slate-900 tracking-tighter">V</span>
+        </div>
+        <div class="text-left">
+          <span class="font-extrabold text-sm sm:text-base tracking-[0.18em] text-slate-900 block leading-none">VOXZ</span>
+          <span class="text-[9px] font-light tracking-[0.16em] text-slate-500 uppercase hidden sm:block mt-0.5">Digital Studio</span>
+        </div>
+      </button>
+
+      <!-- Center Tagline Pill (Desktop) -->
+      <div class="hidden lg:flex pointer-events-auto liquid-glass squircle-pill px-5 py-2 items-center gap-2 text-[11px] tracking-[0.18em] text-slate-600 font-medium uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-800 animate-pulse"></span>
+        <span>PREMIUM, DIGITAL, MODERN, DESIGN. AFFORDABLE PRICE.</span>
+      </div>
+
+      <!-- Language Switcher & Quick Action -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <div class="liquid-glass squircle-pill p-1 flex items-center gap-1" role="group" aria-label="Language Switcher">
+          <button id="lang-btn-id" onclick="setLanguage('id')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">
+            🇮🇩 ID
+          </button>
+          <button id="lang-btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all text-slate-500 hover:text-slate-900">
+            🇬🇧 EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER (5 HALAMAN INTERAKTIF)
+       ========================================================= -->
+  <main class="pt-24 sm:pt-28 pb-32 sm:pb-36 px-4 sm:px-6 max-w-6xl mx-auto">
+
+    <!-- =======================================================
+         HALAMAN 1 — HOME
+         ======================================================= -->
+    <section id="page-home" class="page-section active visible" aria-labelledby="home-heading">
+      <!-- Hero Liquid Glass Showcase -->
+      <div class="liquid-glass squircle-xl p-6 sm:p-10 lg:p-14 mb-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Typography Column -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 liquid-glass squircle-pill px-4 py-1.5 text-xs font-medium text-slate-700">
+              <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+              <span data-i18n="home_badge">PREMIUM, DIGITAL, MODERN, DESIGN. AFFORDABLE PRICE.</span>
+            </div>
+
+            <h1 id="home-heading" class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.06]">
+              WE BUILD <br />
+              <span class="font-extralight text-slate-500">DIGITAL</span> <br />
+              <span class="voxz-chrome-text">EXPERIENCES.</span>
+            </h1>
+
+            <!-- Typing Animated Subtitle -->
+            <div class="min-h-[54px] sm:min-h-[48px]">
+              <p id="typing-home" class="text-sm sm:text-base font-medium text-slate-700 leading-relaxed typing-cursor"></p>
+            </div>
+
+            <p data-i18n="home_desc" class="text-sm sm:text-base font-light text-slate-600 leading-relaxed max-w-xl">
+              VOXZ adalah studio pengembangan website modern yang dipimpin oleh <strong class="font-semibold text-slate-900">Nauval Satria Fahreza</strong>. Kami merancang antarmuka digital berestetika tinggi, cepat, responsif, dan terstruktur untuk meningkatkan kredibilitas brand serta bisnis Anda di era digital.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('layanan')" class="px-6 py-3.5 rounded-full bg-slate-900 text-white text-sm font-semibold shadow-lg shadow-slate-900/15 hover:bg-slate-800 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2">
+                <span data-i18n="home_btn_services">Jelajahi Layanan</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+
+              <button onclick="navigateTo('kontak')" class="liquid-glass squircle-pill px-6 py-3.5 text-sm font-semibold text-slate-900 hover:bg-white/90 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                <span data-i18n="home_btn_start">Mulai Proyek</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-slate-600"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Floating Liquid Glass 3D Visual -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <!-- Organic Liquid Glass Crystal Sculpture -->
+              <div class="liquid-glass liquid-droplet-shape p-6 sm:p-8 aspect-square flex flex-col justify-between mockup-float">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold tracking-[0.22em] text-slate-400">VOXZ OS 2.0</span>
+                  <div class="flex gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
+                  </div>
+                </div>
+
+                <!-- Mini Interactive Glass Preview inside Hero -->
+                <div class="my-auto py-4 text-center space-y-2">
+                  <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-white via-slate-50 to-slate-200 border border-white shadow-xl flex items-center justify-center">
+                    <span class="text-2xl font-black tracking-widest text-slate-900">VOXZ</span>
+                  </div>
+                  <p class="text-xs font-semibold text-slate-800 pt-2" data-i18n="home_card_studio">Studio Digital & Web Engineering</p>
+                  <p class="text-[11px] font-light text-slate-500">Founder: Nauval Satria Fahreza</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 pt-2">
+                  <div class="bg-white/70 rounded-2xl p-2.5 text-center border border-white">
+                    <span class="block text-sm font-extrabold text-slate-900">100%</span>
+                    <span class="text-[10px] text-slate-500">Responsive</span>
+                  </div>
+                  <div class="bg-white/70 rounded-2xl p-2.5 text-center border border-white">
+                    <span class="block text-sm font-extrabold text-slate-900">UI/UX</span>
+                    <span class="text-[10px] text-slate-500">Modern</span>
+                  </div>
+                  <div class="bg-white/70 rounded-2xl p-2.5 text-center border border-white">
+                    <span class="block text-sm font-extrabold text-slate-900">Fast</span>
+                    <span class="text-[10px] text-slate-500">Delivery</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Identity & Owner Highlight -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-8">
+        <div class="reveal-item liquid-glass liquid-glass-interactive squircle-lg p-6">
+          <div class="w-10 h-10 rounded-2xl bg-white/90 border border-white flex items-center justify-center mb-4 shadow-sm">
+            <i data-lucide="layers" class="w-5 h-5 text-slate-800"></i>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 mb-1.5" data-i18n="home_feat1_title">Desain Modern & Presisi</h3>
+          <p class="text-xs sm:text-sm font-light text-slate-600 leading-relaxed" data-i18n="home_feat1_desc">
+            Setiap piksel disusun dengan estetika modern yang bersih, tipografi berkarakter, serta hierarki visual yang memudahkan pengunjung memahami nilai bisnis Anda.
+          </p>
+        </div>
+
+        <div class="reveal-item liquid-glass liquid-glass-interactive squircle-lg p-6">
+          <div class="w-10 h-10 rounded-2xl bg-white/90 border border-white flex items-center justify-center mb-4 shadow-sm">
+            <i data-lucide="smartphone" class="w-5 h-5 text-slate-800"></i>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 mb-1.5" data-i18n="home_feat2_title">Optimal di Semua Perangkat</h3>
+          <p class="text-xs sm:text-sm font-light text-slate-600 leading-relaxed" data-i18n="home_feat2_desc">
+            Tampilan adaptif sempurna mulai dari layar smartphone Android & iPhone, tablet, hingga monitor desktop beresolusi tinggi tanpa elemen terpotong.
+          </p>
+        </div>
+
+        <div class="reveal-item liquid-glass liquid-glass-interactive squircle-lg p-6">
+          <div class="w-10 h-10 rounded-2xl bg-white/90 border border-white flex items-center justify-center mb-4 shadow-sm">
+            <i data-lucide="award" class="w-5 h-5 text-slate-800"></i>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 mb-1.5" data-i18n="home_feat3_title">Kualitas Studio, Harga Terjangkau</h3>
+          <p class="text-xs sm:text-sm font-light text-slate-600 leading-relaxed" data-i18n="home_feat3_desc">
+            Sesuai komitmen VOXZ: menghadirkan standar desain digital kelas premium dengan biaya yang transparan dan bersahabat untuk personal maupun UMKM.
+          </p>
+        </div>
+      </div>
+
+      <!-- Preview Layanan Unggulan -->
+      <div class="reveal-item liquid-glass squircle-xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400" data-i18n="home_prev_tag">Layanan Unggulan VOXZ</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="home_prev_title">Solusi Website untuk Setiap Kebutuhan</h2>
+          </div>
+          <button onclick="navigateTo('layanan')" class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-slate-950 flex items-center gap-1.5 self-start sm:self-auto">
+            <span data-i18n="home_prev_all">Lihat Semua 7 Layanan</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="navigateTo('layanan')" class="cursor-pointer bg-white/65 hover:bg-white/95 border border-white rounded-2xl p-5 transition-all hover:-translate-y-1 shadow-sm">
+            <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400">01</span>
+            <h4 class="font-bold text-slate-900 mt-1">Landing Page</h4>
+            <p class="text-xs font-light text-slate-600 mt-1.5 line-clamp-2" data-i18n="srv_landing_short">Halaman promosi fokus konversi tinggi untuk produk, jasa, atau kampanye digital.</p>
+          </div>
+          <div onclick="navigateTo('layanan')" class="cursor-pointer bg-white/65 hover:bg-white/95 border border-white rounded-2xl p-5 transition-all hover:-translate-y-1 shadow-sm">
+            <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400">02</span>
+            <h4 class="font-bold text-slate-900 mt-1">Personal Portfolio</h4>
+            <p class="text-xs font-light text-slate-600 mt-1.5 line-clamp-2" data-i18n="srv_portfolio_short">Etalase karya profesional dan personal branding elegan untuk kreator & pekerja kreatif.</p>
+          </div>
+          <div onclick="navigateTo('layanan')" class="cursor-pointer bg-white/65 hover:bg-white/95 border border-white rounded-2xl p-5 transition-all hover:-translate-y-1 shadow-sm">
+            <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400">03</span>
+            <h4 class="font-bold text-slate-900 mt-1">Business & Company</h4>
+            <p class="text-xs font-light text-slate-600 mt-1.5 line-clamp-2" data-i18n="srv_business_short">Website profil usaha dan perusahaan yang membangun kepercayaan klien & mitra.</p>
+          </div>
+          <div onclick="navigateTo('layanan')" class="cursor-pointer bg-white/65 hover:bg-white/95 border border-white rounded-2xl p-5 transition-all hover:-translate-y-1 shadow-sm">
+            <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400">04</span>
+            <h4 class="font-bold text-slate-900 mt-1">Online Store & Custom</h4>
+            <p class="text-xs font-light text-slate-600 mt-1.5 line-clamp-2" data-i18n="srv_store_short">Katalog toko online modern hingga pengembangan fitur khusus sesuai kebutuhan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         HALAMAN 2 — LAYANAN (7 LAYANAN + MOCKUP DEVICE)
+         ======================================================= -->
+    <section id="page-layanan" class="page-section" aria-labelledby="layanan-heading">
+      <div class="liquid-glass squircle-xl p-6 sm:p-10 mb-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-slate-400" data-i18n="srv_page_tag">Katalog Layanan VOXZ</span>
+          <h1 id="layanan-heading" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-2 mb-3" data-i18n="srv_page_title">
+            Layanan Pembuatan Website Profesional
+          </h1>
+          <div class="min-h-[44px]">
+            <p id="typing-layanan" class="text-sm sm:text-base font-medium text-slate-700 typing-cursor"></p>
+          </div>
+          <p class="text-sm font-light text-slate-600 leading-relaxed mt-2" data-i18n="srv_page_desc">
+            Setiap website dirancang langsung oleh tim VOXZ bersama <strong class="font-semibold text-slate-800">Nauval Satria Fahreza</strong> dengan arsitektur bersih, tampilan Liquid Glass modern, dan optimasi penuh untuk perangkat mobile maupun desktop.
+          </p>
+        </div>
+
+        <!-- Multi-Device Showcase Banner (Laptop, Tablet, Smartphone Mockup) -->
+        <div class="mt-8 pt-6 border-t border-white/80 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <!-- Laptop Mockup -->
+          <div class="bg-white/70 border border-white rounded-2xl p-4 mockup-float">
+            <div class="bg-slate-900 rounded-t-xl p-2">
+              <div class="bg-gradient-to-br from-white via-slate-50 to-slate-200 rounded-lg p-3 h-28 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9px] font-black tracking-widest text-slate-900">VOXZ DESKTOP</span>
+                  <span class="w-8 h-1.5 rounded-full bg-slate-300"></span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="w-3/4 h-2.5 rounded bg-slate-800"></div>
+                  <div class="w-1/2 h-2 rounded bg-slate-400"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="h-6 rounded bg-white shadow-xs"></div>
+                  <div class="h-6 rounded bg-white shadow-xs"></div>
+                  <div class="h-6 rounded bg-white shadow-xs"></div>
+                </div>
+              </div>
+            </div>
+            <div class="h-2.5 bg-slate-300 rounded-b-xl mx-[-4px]"></div>
+            <p class="text-[11px] font-semibold text-center text-slate-600 mt-2.5" data-i18n="mockup_laptop">Tampilan Laptop & Desktop</p>
+          </div>
+
+          <!-- Tablet Mockup -->
+          <div class="bg-white/70 border border-white rounded-2xl p-4 mockup-float-delayed">
+            <div class="max-w-[190px] mx-auto bg-slate-900 rounded-2xl p-2">
+              <div class="bg-gradient-to-br from-white to-slate-100 rounded-xl p-3 h-32 flex flex-col justify-between">
+                <span class="text-[8px] font-black tracking-widest text-slate-900">VOXZ TABLET</span>
+                <div class="grid grid-cols-2 gap-1.5 my-auto">
+                  <div class="h-12 rounded-lg bg-white border border-slate-200 p-1.5">
+                    <div class="w-full h-1.5 bg-slate-700 rounded mb-1"></div>
+                    <div class="w-2/3 h-1 bg-slate-300 rounded"></div>
+                  </div>
+                  <div class="h-12 rounded-lg bg-white border border-slate-200 p-1.5">
+                    <div class="w-full h-1.5 bg-slate-700 rounded mb-1"></div>
+                    <div class="w-2/3 h-1 bg-slate-300 rounded"></div>
+                  </div>
+                </div>
+                <div class="w-1/2 h-2 rounded-full bg-slate-800 mx-auto"></div>
+              </div>
+            </div>
+            <p class="text-[11px] font-semibold text-center text-slate-600 mt-2.5" data-i18n="mockup_tablet">Tampilan Tablet Adaptif</p>
+          </div>
+
+          <!-- Smartphone Mockup -->
+          <div class="bg-white/70 border border-white rounded-2xl p-4 mockup-float">
+            <div class="max-w-[125px] mx-auto bg-slate-900 rounded-2xl p-1.5">
+              <div class="bg-gradient-to-b from-white to-slate-100 rounded-xl p-2.5 h-32 flex flex-col justify-between">
+                <div class="w-8 h-1 rounded-full bg-slate-300 mx-auto"></div>
+                <div class="space-y-1.5">
+                  <div class="w-full h-2 rounded bg-slate-800"></div>
+                  <div class="w-4/5 h-1.5 rounded bg-slate-400"></div>
+                  <div class="h-10 rounded-lg bg-white border border-slate-200 mt-1"></div>
+                </div>
+                <div class="h-2.5 rounded-full bg-slate-900 w-full"></div>
+              </div>
+            </div>
+            <p class="text-[11px] font-semibold text-center text-slate-600 mt-2.5" data-i18n="mockup_mobile">Prioritas Mobile Smartphone</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Service Cards Grid (Rendered cleanly & interactively) -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards injected by JS for seamless dual-language support -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         HALAMAN 3 — PORTFOLIO (GALERI STUDIO + CONCEPT DESIGN)
+         ======================================================= -->
+    <section id="page-portfolio" class="page-section" aria-labelledby="portfolio-heading">
+      <div class="liquid-glass squircle-xl p-6 sm:p-10 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-slate-400" data-i18n="port_tag">Galeri Karya & Eksplorasi Visual</span>
+            <h1 id="portfolio-heading" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-2 mb-3" data-i18n="port_title">
+              Showcase Desain Studio VOXZ
+            </h1>
+            <div class="min-h-[44px]">
+              <p id="typing-portfolio" class="text-sm sm:text-base font-medium text-slate-700 typing-cursor"></p>
+            </div>
+            <p class="text-sm font-light text-slate-600 leading-relaxed mt-2" data-i18n="port_desc">
+              Eksplorasi antarmuka website dalam tampilan desktop dan mobile. Seluruh karya di bawah ini merupakan <strong class="font-semibold text-slate-800">Concept Design</strong> resmi studio VOXZ sebagai standar kualitas visual yang siap diadaptasi untuk proyek Anda.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori Portfolio">
+            <button onclick="filterPortfolio('all')" data-filter="all" class="port-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white transition-all">
+              <span data-i18n="cat_all">Semua</span>
+            </button>
+            <button onclick="filterPortfolio('Business')" data-filter="Business" class="port-filter-btn liquid-glass squircle-pill px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+              Business
+            </button>
+            <button onclick="filterPortfolio('Personal')" data-filter="Personal" class="port-filter-btn liquid-glass squircle-pill px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+              Personal
+            </button>
+            <button onclick="filterPortfolio('Landing Page')" data-filter="Landing Page" class="port-filter-btn liquid-glass squircle-pill px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+              Landing Page
+            </button>
+            <button onclick="filterPortfolio('E-Commerce')" data-filter="E-Commerce" class="port-filter-btn liquid-glass squircle-pill px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+              E-Commerce
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Gallery Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         HALAMAN 4 — HARGA (PAKET TRANSPARAN & KONSULTASI)
+         ======================================================= -->
+    <section id="page-harga" class="page-section" aria-labelledby="harga-heading">
+      <div class="liquid-glass squircle-xl p-6 sm:p-10 mb-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-slate-400" data-i18n="price_tag">Investasi Digital Transparan</span>
+          <h1 id="harga-heading" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-2 mb-3" data-i18n="price_title">
+            Daftar Layanan & Estimasi Paket
+          </h1>
+          <div class="min-h-[44px]">
+            <p id="typing-harga" class="text-sm sm:text-base font-medium text-slate-700 typing-cursor"></p>
+          </div>
+          <p class="text-sm font-light text-slate-600 leading-relaxed mt-2" data-i18n="price_desc">
+            VOXZ berkomitmen menghadirkan desain modern berkualitas premium dengan harga terjangkau. Karena setiap proyek memiliki skala dan kebutuhan fitur yang unik, silakan klik <strong class="font-semibold text-slate-800">Hubungi Kami</strong> untuk mendapatkan penawaran resmi yang sesuai dengan kebutuhan Anda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         HALAMAN 5 — KONTAK (INTERAKTIF WHATSAPP & EMAIL FORM)
+         ======================================================= -->
+    <section id="page-kontak" class="page-section" aria-labelledby="kontak-heading">
+      <div class="liquid-glass squircle-xl p-6 sm:p-10 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Left Contact Info & Direct Channels -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-slate-400" data-i18n="contact_tag">Terhubung Dengan VOXZ</span>
+              <h1 id="kontak-heading" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.08] mt-2">
+                LET'S BUILD <br />
+                <span class="font-extralight text-slate-500">SOMETHING</span> <br />
+                <span class="voxz-chrome-text">GREAT.</span>
+              </h1>
+            </div>
+
+            <div class="min-h-[44px]">
+              <p id="typing-kontak" class="text-sm sm:text-base font-medium text-slate-700 typing-cursor"></p>
+            </div>
+
+            <p class="text-sm font-light text-slate-600 leading-relaxed" data-i18n="contact_desc">
+              Siap membawa identitas digital bisnis atau personal brand Anda ke level berikutnya? Diskusikan ide Anda secara langsung dengan <strong class="font-semibold text-slate-900">Nauval Satria Fahreza</strong> melalui WhatsApp atau formulir proyek di samping.
+            </p>
+
+            <!-- Direct Contact Cards -->
+            <div class="space-y-3">
+              <!-- Owner Card -->
+              <div class="bg-white/70 border border-white rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                  NS
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block" data-i18n="contact_owner_label">Founder & Lead Developer</span>
+                  <span class="text-sm font-bold text-slate-900">Nauval Satria Fahreza</span>
+                </div>
+              </div>
+
+              <!-- WhatsApp Direct Link -->
+              <a href="https://wa.me/6283125003012?text=Halo%20VOXZ%20(Kak%20Nauval),%20saya%20ingin%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener noreferrer" class="group bg-white/80 hover:bg-white border border-white rounded-2xl p-4 flex items-center justify-between transition-all hover:-translate-y-0.5 shadow-sm">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">WhatsApp Konsultasi</span>
+                    <span class="text-sm font-bold text-slate-900">0831-2500-3012</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors"></i>
+              </a>
+
+              <!-- Email Direct Link -->
+              <a href="mailto:nsatriafahreza@gmail.com?subject=Konsultasi%20Website%20VOXZ" class="group bg-white/80 hover:bg-white border border-white rounded-2xl p-4 flex items-center justify-between transition-all hover:-translate-y-0.5 shadow-sm">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">Email Bisnis</span>
+                    <span class="text-sm font-bold text-slate-900 truncate block">nsatriafahreza@gmail.com</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors"></i>
+              </a>
+
+              <!-- Official Website Link -->
+              <a href="https://nauvalsatriafahreza-web.github.io/VOXZ/" target="_blank" rel="noopener noreferrer" class="group bg-white/80 hover:bg-white border border-white rounded-2xl p-4 flex items-center justify-between transition-all hover:-translate-y-0.5 shadow-sm">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">Official Website</span>
+                    <span class="text-xs font-semibold text-slate-700 truncate block">nauvalsatriafahreza-web.github.io/VOXZ</span>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Functional Project Form (Kirim Langsung via WhatsApp / Email Client) -->
+          <div class="lg:col-span-7">
+            <div class="bg-white/75 border border-white squircle-lg p-6 sm:p-8 shadow-sm">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1" data-i18n="form_title">Mulai Konsultasi Proyek</h2>
+              <p class="text-xs sm:text-sm font-light text-slate-500 mb-6" data-i18n="form_subtitle">
+                Isi detail kebutuhan website Anda. Pesan akan otomatis terformat dan siap dikirim langsung ke WhatsApp atau Email resmi VOXZ.
+              </p>
+
+              <form id="voxz-project-form" onsubmit="handleProjectSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="input-name" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_name">Nama Lengkap *</label>
+                    <input id="input-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900 transition-all" />
+                  </div>
+                  <div>
+                    <label for="input-email" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_email">Alamat Email *</label>
+                    <input id="input-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900 transition-all" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-service" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_type">Jenis Website *</label>
+                  <select id="input-service" required class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900 transition-all">
+                    <option value="Landing Page">Landing Page</option>
+                    <option value="Personal Portfolio">Personal Portfolio</option>
+                    <option value="Business Website">Business Website</option>
+                    <option value="Company Profile">Company Profile</option>
+                    <option value="Online Store">Online Store</option>
+                    <option value="Event Website">Event Website</option>
+                    <option value="Custom Website">Custom Website</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-desc" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_desc">Deskripsi Proyek *</label>
+                  <textarea id="input-desc" rows="4" required placeholder="Ceritakan konsep, tujuan website, referensi desain, atau fitur yang Anda inginkan..." class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900 transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Feedback Message Box (Pengganti alert()) -->
+                <div id="form-feedback" class="hidden rounded-2xl p-3.5 text-xs font-medium"></div>
+
+                <!-- Dual Functional Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <button type="submit" data-channel="whatsapp" onclick="setSubmitChannel('whatsapp')" class="w-full py-3.5 px-5 rounded-full bg-slate-900 text-white text-sm font-semibold shadow-lg shadow-slate-900/15 hover:bg-slate-800 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span data-i18n="form_btn_wa">Kirim via WhatsApp</span>
+                  </button>
+
+                  <button type="submit" data-channel="email" onclick="setSubmitChannel('email')" class="w-full py-3.5 px-5 rounded-full bg-white border border-slate-300 text-slate-900 text-sm font-semibold hover:bg-slate-50 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span data-i18n="form_btn_email">Kirim via Email</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Footer Signature -->
+      <footer class="text-center text-xs text-slate-500 space-y-1 pt-2">
+        <p class="font-bold tracking-[0.2em] text-slate-800 uppercase">VOXZ — PREMIUM, DIGITAL, MODERN, DESIGN. AFFORDABLE PRICE.</p>
+        <p>© 2026 VOXZ Digital Studio • Owned & Developed by <span class="font-semibold text-slate-700">Nauval Satria Fahreza</span></p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       SERVICE DETAIL MODAL (CUSTOM LIQUID GLASS MODAL)
+       ========================================================= -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/30 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="liquid-glass squircle-xl max-w-lg w-full p-6 sm:p-8 bg-white/90 relative transform transition-all scale-95 opacity-0" id="service-modal-card">
+      <button onclick="closeServiceModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors" aria-label="Tutup">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span id="modal-srv-badge" class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1">VOXZ SERVICE</span>
+      <h3 id="modal-srv-title" class="text-2xl font-black text-slate-900 mb-2">Service Name</h3>
+      <p id="modal-srv-desc" class="text-sm font-light text-slate-600 leading-relaxed mb-5">Description</p>
+
+      <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 mb-6">
+        <span class="text-xs font-bold text-slate-800 block mb-2.5" data-i18n="modal_includes">Cakupan & Spesifikasi Utama:</span>
+        <ul id="modal-srv-features" class="space-y-2 text-xs text-slate-600"></ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="modal-order-btn" class="flex-1 py-3 px-5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
+          <span data-i18n="modal_btn_order">Pesan Layanan Ini</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button onclick="closeServiceModal()" class="py-3 px-5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition-all">
+          <span data-i18n="modal_btn_close">Tutup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOTTOM FLOATING LIQUID GLASS NAVIGATION DOCK (5 HALAMAN)
+       ========================================================= -->
+  <nav class="fixed bottom-4 sm:bottom-6 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none" aria-label="Navigasi Utama VOXZ">
+    <div class="max-w-xl mx-auto pointer-events-auto liquid-glass squircle-pill p-1.5 sm:p-2 flex items-center justify-between gap-1 shadow-2xl">
+      <button onclick="navigateTo('home')" data-nav="home" class="nav-item active flex-1 py-2 sm:py-2.5 px-2 sm:px-4 rounded-full flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-slate-500 hover:text-slate-900">
+        <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+        <span class="text-[10px] sm:text-xs font-semibold tracking-tight" data-i18n="nav_home">Home</span>
+      </button>
+
+      <button onclick="navigateTo('layanan')" data-nav="layanan" class="nav-item flex-1 py-2 sm:py-2.5 px-2 sm:px-4 rounded-full flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-slate-500 hover:text-slate-900">
+        <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+        <span class="text-[10px] sm:text-xs font-semibold tracking-tight" data-i18n="nav_services">Layanan</span>
+      </button>
+
+      <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-item flex-1 py-2 sm:py-2.5 px-2 sm:px-4 rounded-full flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-slate-500 hover:text-slate-900">
+        <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+        <span class="text-[10px] sm:text-xs font-semibold tracking-tight" data-i18n="nav_portfolio">Portfolio</span>
+      </button>
+
+      <button onclick="navigateTo('harga')" data-nav="harga" class="nav-item flex-1 py-2 sm:py-2.5 px-2 sm:px-4 rounded-full flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-slate-500 hover:text-slate-900">
+        <i data-lucide="tag" class="w-4 h-4 shrink-0"></i>
+        <span class="text-[10px] sm:text-xs font-semibold tracking-tight" data-i18n="nav_pricing">Harga</span>
+      </button>
+
+      <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-item flex-1 py-2 sm:py-2.5 px-2 sm:px-4 rounded-full flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-slate-500 hover:text-slate-900">
+        <i data-lucide="message-square" class="w-4 h-4 shrink-0"></i>
+        <span class="text-[10px] sm:text-xs font-semibold tracking-tight" data-i18n="nav_contact">Kontak</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       JAVASCRIPT ENGINE: SPLASH 6S, NAVIGATION, TYPING, I18N, 3D
+       ========================================================= -->
+  <script>
+    // 1. STATE & DATA BILINGUAL (INDONESIA & ENGLISH)
+    let currentLang = localStorage.getItem('voxz_lang') || 'id';
+    let currentPage = 'home';
+    let submitChannel = 'whatsapp';
+    let typingTimer = null;
+
+    const translations = {
+      id: {
+        splash_skip: "Masuk sekarang →",
+        nav_home: "Home",
+        nav_services: "Layanan",
+        nav_portfolio: "Portfolio",
+        nav_pricing: "Harga",
+        nav_contact: "Kontak",
+
+        // Home
+        home_badge: "PREMIUM, DIGITAL, MODERN, DESIGN. AFFORDABLE PRICE.",
+        home_typing: "Merancang pengalaman website Liquid Glass yang elegan, cepat, dan berkelas studio.",
+        home_desc: "VOXZ adalah studio pengembangan website modern yang dipimpin oleh Nauval Satria Fahreza. Kami merancang antarmuka digital berestetika tinggi, cepat, responsif, dan terstruktur untuk meningkatkan kredibilitas brand serta bisnis Anda di era digital.",
+        home_btn_services: "Jelajahi Layanan",
+        home_btn_start: "Mulai Proyek",
+        home_card_studio: "Studio Digital & Web Engineering",
+        home_feat1_title: "Desain Modern & Presisi",
+        home_feat1_desc: "Setiap piksel disusun dengan estetika modern yang bersih, tipografi berkarakter, serta hierarki visual yang memudahkan pengunjung memahami nilai bisnis Anda.",
+        home_feat2_title: "Optimal di Semua Perangkat",
+        home_feat2_desc: "Tampilan adaptif sempurna mulai dari layar smartphone Android & iPhone, tablet, hingga monitor desktop beresolusi tinggi tanpa elemen terpotong.",
+        home_feat3_title: "Kualitas Studio, Harga Terjangkau",
+        home_feat3_desc: "Sesuai komitmen VOXZ: menghadirkan standar desain digital kelas premium dengan biaya yang transparan dan bersahabat untuk personal maupun UMKM.",
+        home_prev_tag: "Layanan Unggulan VOXZ",
+        home_prev_title: "Solusi Website untuk Setiap Kebutuhan",
+        home_prev_all: "Lihat Semua 7 Layanan",
+        srv_landing_short: "Halaman promosi fokus konversi tinggi untuk produk, jasa, atau kampanye digital.",
+        srv_portfolio_short: "Etalase karya profesional dan personal branding elegan untuk kreator & pekerja kreatif.",
+        srv_business_short: "Website profil usaha dan perusahaan yang membangun kepercayaan klien & mitra.",
+        srv_store_short: "Katalog toko online modern hingga pengembangan fitur khusus sesuai kebutuhan.",
+
+        // Layanan
+        srv_page_tag: "Katalog Layanan VOXZ",
+        srv_page_title: "Layanan Pembuatan Website Profesional",
+        srv_typing: "Tujuh solusi web modern yang dirancang khusus untuk performa dan estetika merek Anda.",
+        srv_page_desc: "Setiap website dirancang langsung oleh tim VOXZ bersama Nauval Satria Fahreza dengan arsitektur bersih, tampilan Liquid Glass modern, dan optimasi penuh untuk perangkat mobile maupun desktop.",
+        mockup_laptop: "Tampilan Laptop & Desktop",
+        mockup_tablet: "Tampilan Tablet Adaptif",
+        mockup_mobile: "Prioritas Mobile Smartphone",
+        btn_detail: "Lihat Detail",
+        btn_order: "Pesan Sekarang",
+        modal_includes: "Cakupan & Spesifikasi Utama:",
+        modal_btn_order: "Pesan Layanan Ini",
+        modal_btn_close: "Tutup",
+
+        // Portfolio
+        port_tag: "Galeri Karya & Eksplorasi Visual",
+        port_title: "Showcase Desain Studio VOXZ",
+        port_typing: "Eksplorasi konsep antarmuka desktop dan mobile dengan standar desain studio digital.",
+        port_desc: "Eksplorasi antarmuka website dalam tampilan desktop dan mobile. Seluruh karya di bawah ini merupakan Concept Design resmi studio VOXZ sebagai standar kualitas visual yang siap diadaptasi untuk proyek Anda.",
+        cat_all: "Semua",
+        port_preview_desktop: "Desktop View",
+        port_preview_mobile: "Mobile View",
+        port_use_concept: "Gunakan Konsep Ini",
+
+        // Harga
+        price_tag: "Investasi Digital Transparan",
+        price_title: "Daftar Layanan & Estimasi Paket",
+        price_typing: "Kualitas desain premium dengan penawaran fleksibel sesuai skala proyek Anda.",
+        price_desc: "VOXZ berkomitmen menghadirkan desain modern berkualitas premium dengan harga terjangkau. Karena setiap proyek memiliki skala dan kebutuhan fitur yang unik, silakan klik Hubungi Kami untuk mendapatkan penawaran resmi yang sesuai dengan kebutuhan Anda.",
+        price_call_us: "Hubungi Kami",
+        price_consult_btn: "Konsultasi Paket",
+
+        // Kontak
+        contact_tag: "Terhubung Dengan VOXZ",
+        contact_typing: "Mari diskusikan ide website impian Anda dan wujudkan bersama VOXZ.",
+        contact_desc: "Siap membawa identitas digital bisnis atau personal brand Anda ke level berikutnya? Diskusikan ide Anda secara langsung dengan Nauval Satria Fahreza melalui WhatsApp atau formulir proyek di samping.",
+        contact_owner_label: "Founder & Lead Developer",
+        form_title: "Mulai Konsultasi Proyek",
+        form_subtitle: "Isi detail kebutuhan website Anda. Pesan akan otomatis terformat dan siap dikirim langsung ke WhatsApp atau Email resmi VOXZ.",
+        form_name: "Nama Lengkap *",
+        form_email: "Alamat Email *",
+        form_type: "Jenis Website *",
+        form_desc: "Deskripsi Proyek *",
+        form_btn_wa: "Kirim via WhatsApp",
+        form_btn_email: "Kirim via Email"
+      },
+      en: {
+        splash_skip: "Enter now →",
+        nav_home: "Home",
+        nav_services: "Services",
+        nav_portfolio: "Portfolio",
+        nav_pricing: "Pricing",
+        nav_contact: "Contact",
+
+        // Home
+        home_badge: "PREMIUM, DIGITAL, MODERN, DESIGN. AFFORDABLE PRICE.",
+        home_typing: "Crafting elegant, fast, and studio-grade Liquid Glass web experiences.",
+        home_desc: "VOXZ is a modern web development studio led by Nauval Satria Fahreza. We craft high-aesthetic, fast, responsive, and well-structured digital interfaces to elevate your brand and business credibility in the digital era.",
+        home_btn_services: "Explore Services",
+        home_btn_start: "Start a Project",
+        home_card_studio: "Digital Studio & Web Engineering",
+        home_feat1_title: "Modern & Precision Design",
+        home_feat1_desc: "Every pixel is crafted with clean modern aesthetics, expressive typography, and clear visual hierarchy to communicate your business value effortlessly.",
+        home_feat2_title: "Optimized Across All Devices",
+        home_feat2_desc: "Seamless adaptive layouts from Android & iPhone smartphones and tablets to high-resolution desktop monitors without clipped elements.",
+        home_feat3_title: "Studio Quality, Affordable Price",
+        home_feat3_desc: "True to VOXZ's promise: delivering premium-grade digital design standards with transparent, accessible pricing for individuals and businesses.",
+        home_prev_tag: "VOXZ Featured Services",
+        home_prev_title: "Web Solutions for Every Purpose",
+        home_prev_all: "View All 7 Services",
+        srv_landing_short: "High-converting promotional pages tailored for products, services, or digital campaigns.",
+        srv_portfolio_short: "Elegant personal branding and work showcases for creators and professionals.",
+        srv_business_short: "Business and corporate profile websites built to earn client and partner trust.",
+        srv_store_short: "Modern online store catalogs to custom web applications tailored to your workflow.",
+
+        // Layanan
+        srv_page_tag: "VOXZ Service Catalog",
+        srv_page_title: "Professional Website Creation Services",
+        srv_typing: "Seven modern web solutions engineered for your brand performance and aesthetics.",
+        srv_page_desc: "Every website is crafted directly by the VOXZ team with Nauval Satria Fahreza using clean architecture, modern Liquid Glass visuals, and full mobile-to-desktop optimization.",
+        mockup_laptop: "Laptop & Desktop View",
+        mockup_tablet: "Adaptive Tablet View",
+        mockup_mobile: "Mobile-First Smartphone",
+        btn_detail: "View Details",
+        btn_order: "Order Now",
+        modal_includes: "Key Scope & Specifications:",
+        modal_btn_order: "Order This Service",
+        modal_btn_close: "Close",
+
+        // Portfolio
+        port_tag: "Studio Gallery & Visual Exploration",
+        port_title: "VOXZ Studio Design Showcase",
+        port_typing: "Exploring desktop and mobile interface concepts built to digital studio standards.",
+        port_desc: "Explore website interfaces in both desktop and mobile views. All works below are official VOXZ studio Concept Designs demonstrating visual benchmarks ready to be tailored for your project.",
+        cat_all: "All",
+        port_preview_desktop: "Desktop View",
+        port_preview_mobile: "Mobile View",
+        port_use_concept: "Use This Concept",
+
+        // Harga
+        price_tag: "Transparent Digital Investment",
+        price_title: "Service List & Package Estimates",
+        price_typing: "Premium design quality with flexible quotes tailored to your project scale.",
+        price_desc: "VOXZ is committed to delivering premium modern design at an affordable price. Because every project has unique scope and feature requirements, click Contact Us to receive an official quote tailored to your needs.",
+        price_call_us: "Contact Us",
+        price_consult_btn: "Consult Package",
+
+        // Kontak
+        contact_tag: "Connect With VOXZ",
+        contact_typing: "Let's discuss your dream website idea and bring it to life with VOXZ.",
+        contact_desc: "Ready to elevate your business or personal brand's digital presence? Discuss your idea directly with Nauval Satria Fahreza via WhatsApp or the project form alongside.",
+        contact_owner_label: "Founder & Lead Developer",
+        form_title: "Start Project Consultation",
+        form_subtitle: "Fill in your website requirements. Your message will be formatted automatically and ready to send directly to VOXZ's official WhatsApp or Email.",
+        form_name: "Full Name *",
+        form_email: "Email Address *",
+        form_type: "Website Type *",
+        form_desc: "Project Description *",
+        form_btn_wa: "Send via WhatsApp",
+        form_btn_email: "Send via Email"
+      }
+    };
+
+    // Data 7 Layanan Lengkap (Dual Language)
+    const servicesData = [
+      {
+        id: 'landing-page',
+        num: '01',
+        icon: 'rocket',
+        title: 'Landing Page',
+        desc_id: 'Halaman tunggal berfokus tinggi yang dirancang untuk memaksimalkan konversi penjualan, promosi produk, jasa, atau peluncuran kampanye digital Anda.',
+        desc_en: 'High-focus single page engineered to maximize sales conversions, product launches, services, or your digital marketing campaigns.',
+        features_id: ['Struktur Copywriting & CTA Persuasif', 'Desain Liquid Glass Modern & Cepat', 'Integrasi Langsung Tombol WhatsApp', 'Responsif Sempurna Mobile & Desktop'],
+        features_en: ['Persuasive Copywriting & CTA Structure', 'Fast & Modern Liquid Glass Design', 'Direct WhatsApp Button Integration', 'Seamless Mobile & Desktop Responsiveness']
+      },
+      {
+        id: 'personal-portfolio',
+        num: '02',
+        icon: 'user-check',
+        title: 'Personal Portfolio',
+        desc_id: 'Bangun kredibilitas dan personal branding berkelas dengan etalase karya interaktif untuk desainer, developer, fotografer, kreator, maupun profesional.',
+        desc_en: 'Build credibility and high-class personal branding with an interactive work showcase for designers, developers, creators, and professionals.',
+        features_id: ['Galeri Karya & Studi Kasus Interaktif', 'Animasi Transisi Halus & Modern', 'Tautan Sosial Media & CV Digital', 'Identitas Visual Eksklusif'],
+        features_en: ['Interactive Work & Case Study Gallery', 'Smooth & Modern Transition Animations', 'Social Media Links & Digital CV', 'Exclusive Visual Identity']
+      },
+      {
+        id: 'business-website',
+        num: '03',
+        icon: 'briefcase',
+        title: 'Business Website',
+        desc_id: 'Solusi website komprehensif untuk UMKM, startup, dan penyedia jasa profesional agar tampil terpercaya dan mudah ditemukan calon pelanggan.',
+        desc_en: 'Comprehensive website solution for SMEs, startups, and service providers to look trustworthy and easily reachable by prospective clients.',
+        features_id: ['Multi-Halaman Terstruktur (Home, Layanan, Kontak)', 'Optimasi Kecepatan & SEO Dasar', 'Formulir Konsultasi Klien Interaktif', 'Tampilan Bersih & Profesional'],
+        features_en: ['Structured Multi-Page Architecture', 'Speed & Basic SEO Optimization', 'Interactive Client Inquiry Form', 'Clean & Professional Presentation']
+      },
+      {
+        id: 'company-profile',
+        num: '04',
+        icon: 'building-2',
+        title: 'Company Profile',
+        desc_id: 'Representasi digital resmi perusahaan Anda yang menampilkan visi, misi, kapabilitas layanan, legalitas, dan nilai korporat secara elegan.',
+        desc_en: 'Official digital representation of your company showcasing vision, mission, service capabilities, and corporate values with elegance.',
+        features_id: ['Presentasi Identitas & Visi Perusahaan', 'Katalog Layanan & Keunggulan Korporat', 'Dukungan Bahasa (Indonesia / Inggris)', 'Standar Estetika Studio Premium'],
+        features_en: ['Corporate Identity & Vision Presentation', 'Service Catalog & Corporate Strengths', 'Multi-Language Support (ID / EN)', 'Premium Studio Aesthetic Standards']
+      },
+      {
+        id: 'online-store',
+        num: '05',
+        icon: 'shopping-bag',
+        title: 'Online Store',
+        desc_id: 'Etalase toko online modern dengan tampilan katalog produk yang bersih, filter kategori mudah, serta alur pemesanan langsung yang praktis.',
+        desc_en: 'Modern online storefront featuring clean product catalogs, intuitive category filters, and a streamlined direct ordering experience.',
+        features_id: ['Katalog Produk Responsif & Rapi', 'Detail Varian, Harga & Deskripsi Produk', 'Checkout Cepat via WhatsApp / Katalog', 'Pengalaman Belanja Nyaman di HP'],
+        features_en: ['Clean & Responsive Product Catalog', 'Variant, Pricing & Product Detail Views', 'Fast Checkout via WhatsApp / Catalog', 'Smooth Mobile Shopping Experience']
+      },
+      {
+        id: 'event-website',
+        num: '06',
+        icon: 'calendar-sparkles',
+        title: 'Event Website',
+        desc_id: 'Website khusus untuk acara, seminar, konser, konferensi, atau peluncuran komunitas lengkap dengan jadwal acara, profil pembicara, dan registrasi.',
+        desc_en: 'Dedicated website for events, seminars, conferences, or community launches complete with schedules, speaker highlights, and registration.',
+        features_id: ['Hitung Mundur Acara (Countdown)', 'Susunan Acara & Profil Pembicara', 'Alur Pendaftaran Peserta Praktis', 'Informasi Lokasi & Peta Interaktif'],
+        features_en: ['Live Event Countdown Timer', 'Event Rundown & Speaker Profiles', 'Streamlined Attendee Registration', 'Interactive Venue & Location Info']
+      },
+      {
+        id: 'custom-website',
+        num: '07',
+        icon: 'code-2',
+        title: 'Custom Website',
+        desc_id: 'Pengembangan website khusus sesuai ide unik dan alur kerja spesifik Anda, menggabungkan desain UI/UX eksklusif dengan fungsionalitas terukur.',
+        desc_en: 'Bespoke website development tailored to your unique concept and specific workflow, blending exclusive UI/UX design with purposeful functionality.',
+        features_id: ['Konsultasi Arsitektur & Konsep Khusus', 'Desain Antarmuka Eksklusif 100% Custom', 'Interaktivitas & Animasi Sesuai Kebutuhan', 'Pendampingan Penuh oleh Tim VOXZ'],
+        features_en: ['Custom Architecture & Concept Consulting', '100% Bespoke Interface Design', 'Tailored Interactivity & Animations', 'Full Guidance by VOXZ Team']
+      }
+    ];
+
+    // Data Portfolio (Concept Design — Tidak mengarang proyek klien/testimoni palsu)
+    const portfolioData = [
+      {
+        id: 'concept-1',
+        title: 'Aether Architecture Studio',
+        category: 'Business',
+        label: 'Concept Design',
+        desc_id: 'Konsep website studio arsitektur minimalis dengan tata letak editorial bersih, tipografi kontras tinggi, dan preview proyek responsif.',
+        desc_en: 'Minimalist architecture studio website concept featuring clean editorial layout, high-contrast typography, and responsive project previews.',
+        accent: 'from-slate-100 via-white to-blue-50'
+      },
+      {
+        id: 'concept-2',
+        title: 'Klara Visual — Creative Director',
+        category: 'Personal',
+        label: 'Concept Design',
+        desc_id: 'Konsep personal portfolio untuk direktur kreatif dengan galeri karya mengambang, transisi halus, dan kartu profil kaca transparan.',
+        desc_en: 'Personal portfolio concept for a creative director featuring floating work galleries, smooth transitions, and translucent glass profile cards.',
+        accent: 'from-white via-slate-50 to-slate-200'
+      },
+      {
+        id: 'concept-3',
+        title: 'PureDrop Smart Hydration',
+        category: 'Landing Page',
+        label: 'Concept Design',
+        desc_id: 'Konsep landing page peluncuran produk modern dengan fokus pada spesifikasi visual, animasi halus, dan tombol konversi yang jelas.',
+        desc_en: 'Modern product launch landing page concept focusing on visual specifications, subtle motion, and clear conversion call-to-actions.',
+        accent: 'from-sky-50 via-white to-slate-100'
+      },
+      {
+        id: 'concept-4',
+        title: 'Monolith Essentials Store',
+        category: 'E-Commerce',
+        label: 'Concept Design',
+        desc_id: 'Konsep toko online modern bergaya galeri putih dengan kartu produk kristal, tampilan cepat mobile, dan navigasi kategori intuitif.',
+        desc_en: 'White-gallery modern e-commerce concept with crystal product cards, fast mobile views, and intuitive category navigation.',
+        accent: 'from-slate-50 via-white to-zinc-100'
+      }
+    ];
+
+    // 2. SPLASH SCREEN 6-SECOND CONTROLLER
+    let splashTimeout = null;
+    function startSplashSequence() {
+      const tag = document.getElementById('splash-welcome-tag');
+      const title = document.getElementById('splash-greeting-title');
+      const sub = document.getElementById('splash-greeting-sub');
+
+      // Staggered text appearance within the 6 seconds
+      setTimeout(() => { if (tag) tag.style.opacity = '1'; }, 550);
+      setTimeout(() => {
+        if (title) {
+          title.style.opacity = '1';
+          title.style.transform = 'translateY(0)';
+        }
+      }, 1250);
+      setTimeout(() => {
+        if (sub) {
+          sub.style.opacity = '1';
+          sub.style.transform = 'translateY(0)';
+        }
+      }, 2000);
+
+      // Tepat 6 detik (6000ms) transisi halus ke halaman Home
+      splashTimeout = setTimeout(() => {
+        finishSplash();
+      }, 6000);
+    }
+
+    function finishSplash() {
+      if (splashTimeout) clearTimeout(splashTimeout);
+      const splash = document.getElementById('voxz-splash');
+      if (!splash || splash.classList.contains('splash-exit')) return;
+
+      splash.classList.add('splash-exit');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        triggerTypingForPage(currentPage);
+        triggerRevealObserver();
+      }, 820);
+    }
+
+    // 3. TYPING ANIMATION ENGINE (CEPAT, HALUS, TIDAK LAMBAT)
+    function runTypingEffect(elementId, text) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      if (typingTimer) clearInterval(typingTimer);
+      el.textContent = '';
+      let index = 0;
+
+      // Kecepatan 22ms per karakter agar terasa hidup namun cepat dibaca
+      typingTimer = setInterval(() => {
+        if (index < text.length) {
+          el.textContent += text.charAt(index);
+          index++;
+        } else {
+          clearInterval(typingTimer);
+        }
+      }, 22);
+    }
+
+    function triggerTypingForPage(pageName) {
+      const dict = translations[currentLang];
+      const map = {
+        home: ['typing-home', dict.home_typing],
+        layanan: ['typing-layanan', dict.srv_typing],
+        portfolio: ['typing-portfolio', dict.port_typing],
+        harga: ['typing-harga', dict.price_typing],
+        kontak: ['typing-kontak', dict.contact_typing]
+      };
+      if (map[pageName]) {
+        runTypingEffect(map[pageName][0], map[pageName][1]);
+      }
+    }
+
+    // 4. SMOOTH LIQUID PAGE NAVIGATION (5 HALAMAN)
+    function navigateTo(targetPage, preselectService = null) {
+      if (targetPage === currentPage && !preselectService) return;
+
+      const oldSection = document.getElementById(`page-${currentPage}`);
+      const newSection = document.getElementById(`page-${targetPage}`);
+      if (!newSection) return;
+
+      // Update Bottom Nav Active Indicator
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === targetPage) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Animate Out Old Page
+      if (oldSection && oldSection !== newSection) {
+        oldSection.classList.add('leaving');
+        oldSection.classList.remove('visible');
+
+        setTimeout(() => {
+          oldSection.classList.remove('active', 'leaving');
+          showNewPage(newSection, targetPage, preselectService);
+        }, 320);
+      } else {
+        showNewPage(newSection, targetPage, preselectService);
+      }
+    }
+
+    function showNewPage(newSection, targetPage, preselectService) {
+      currentPage = targetPage;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      newSection.classList.add('active');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          newSection.classList.add('visible');
+          triggerTypingForPage(targetPage);
+          triggerRevealObserver();
+        });
+      });
+
+      if (preselectService && targetPage === 'kontak') {
+        const selectEl = document.getElementById('input-service');
+        if (selectEl) selectEl.value = preselectService;
+      }
+    }
+
+    // 5. RENDER DYNAMIC CARDS (LAYANAN, PORTFOLIO, HARGA)
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+      const dict = translations[currentLang];
+
+      grid.innerHTML = servicesData.map((srv, idx) => {
+        const desc = currentLang === 'id' ? srv.desc_id : srv.desc_en;
+        return `
+          <article class="reveal-item tilt-card liquid-glass liquid-glass-interactive squircle-lg p-6 flex flex-col justify-between" style="transition-delay: ${idx * 45}ms">
+            <div>
+              <!-- Animated Mini Website Mockup Illustration -->
+              <div class="bg-gradient-to-br from-white via-slate-50 to-slate-100 border border-white rounded-2xl p-4 mb-5 relative overflow-hidden group">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                  </div>
+                  <span class="text-[10px] font-bold tracking-widest text-slate-400">VOXZ • ${srv.num}</span>
+                </div>
+
+                <!-- Floating UI Mini Wireframe -->
+                <div class="mockup-float bg-white/90 border border-slate-200/70 rounded-xl p-3 shadow-xs">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                      <i data-lucide="${srv.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 space-y-1.5">
+                      <div class="h-2 w-3/4 bg-slate-800 rounded"></div>
+                      <div class="h-1.5 w-1/2 bg-slate-300 rounded"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">${srv.title}</h3>
+              <p class="text-xs sm:text-sm font-light text-slate-600 leading-relaxed mb-5">${desc}</p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-3 border-t border-white/80">
+              <button onclick="openServiceModal('${srv.id}')" class="flex-1 py-2.5 px-3 rounded-full bg-white/90 hover:bg-white border border-slate-200/80 text-xs font-semibold text-slate-800 transition-all">
+                ${dict.btn_detail}
+              </button>
+              <button onclick="navigateTo('kontak', '${srv.title}')" class="flex-1 py-2.5 px-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1">
+                <span>${dict.btn_order}</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    let currentPortfolioFilter = 'all';
+    function filterPortfolio(category) {
+      currentPortfolioFilter = category;
+      document.querySelectorAll('.port-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-slate-900', 'text-white');
+          btn.classList.remove('liquid-glass', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white');
+          btn.classList.add('liquid-glass', 'text-slate-700');
+        }
+      });
+      renderPortfolio();
+      lucide.createIcons();
+      triggerRevealObserver();
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      if (!grid) return;
+      const dict = translations[currentLang];
+
+      const filtered = currentPortfolioFilter === 'all'
+        ? portfolioData
+        : portfolioData.filter(item => item.category === currentPortfolioFilter);
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const desc = currentLang === 'id' ? item.desc_id : item.desc_en;
+        return `
+          <article class="reveal-item group liquid-glass liquid-glass-interactive squircle-xl p-6 flex flex-col justify-between" style="transition-delay: ${idx * 60}ms">
+            <div>
+              <!-- Top Badges -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 border border-slate-200/80 text-[11px] font-bold text-slate-800">
+                  ${item.category}
+                </span>
+                <span class="px-3 py-1 rounded-full bg-slate-900/5 border border-slate-300/60 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                  ${item.label}
+                </span>
+              </div>
+
+              <!-- Dual Device Mockup Frame (Desktop + Mobile Preview) -->
+              <div class="bg-gradient-to-br ${item.accent} border border-white rounded-2xl p-5 mb-5 relative overflow-hidden">
+                <div class="relative flex items-end justify-between gap-3 transition-transform duration-500 group-hover:scale-[1.03]">
+                  <!-- Desktop Frame -->
+                  <div class="w-[74%] bg-white/95 border border-slate-200/80 rounded-xl p-3 shadow-md mockup-float">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+                      <span class="text-[8px] font-black tracking-widest text-slate-900">VOXZ STUDIO</span>
+                      <span class="text-[8px] text-slate-400">${dict.port_preview_desktop}</span>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="h-3 w-2/3 bg-slate-900 rounded"></div>
+                      <div class="h-2 w-4/5 bg-slate-300 rounded"></div>
+                      <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="h-12 rounded-lg bg-slate-100 border border-slate-200/60"></div>
+                        <div class="h-12 rounded-lg bg-slate-100 border border-slate-200/60"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Overlapping Mobile Frame -->
+                  <div class="w-[28%] bg-slate-900 rounded-2xl p-1.5 shadow-xl mockup-float-delayed">
+                    <div class="bg-white rounded-xl p-2 h-28 flex flex-col justify-between">
+                      <div class="w-5 h-1 rounded-full bg-slate-300 mx-auto"></div>
+                      <div class="space-y-1">
+                        <div class="h-2 w-full bg-slate-800 rounded"></div>
+                        <div class="h-1.5 w-3/4 bg-slate-300 rounded"></div>
+                        <div class="h-8 w-full bg-slate-100 rounded mt-1"></div>
+                      </div>
+                      <span class="text-[7px] font-bold text-center text-slate-400">${dict.port_preview_mobile}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-slate-900 mb-1.5">${item.title}</h3>
+              <p class="text-xs sm:text-sm font-light text-slate-600 leading-relaxed mb-5">${desc}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/80 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-400">VOXZ Visual Standard</span>
+              <button onclick="navigateTo('kontak', 'Custom Website')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all flex items-center gap-1.5">
+                <span>${dict.port_use_concept}</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById('pricing-grid');
+      if (!grid) return;
+      const dict = translations[currentLang];
+
+      // Tidak mengarang harga baru; menampilkan "Hubungi Kami" sesuai aturan
+      grid.innerHTML = servicesData.map((srv, idx) => {
+        const feats = currentLang === 'id' ? srv.features_id : srv.features_en;
+        return `
+          <article class="reveal-item liquid-glass liquid-glass-interactive squircle-lg p-6 flex flex-col justify-between" style="transition-delay: ${idx * 45}ms">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">PAKET ${srv.num}</span>
+                <div class="w-8 h-8 rounded-xl bg-white/90 border border-white flex items-center justify-center">
+                  <i data-lucide="${srv.icon}" class="w-4 h-4 text-slate-800"></i>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-slate-900 mb-1">${srv.title}</h3>
+
+              <!-- Official Price Display ("Hubungi Kami" karena katalog belum mencantumkan nominal) -->
+              <div class="my-4 py-3 px-4 rounded-2xl bg-white/80 border border-white">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">Estimasi Investasi</span>
+                <span class="text-2xl font-black text-slate-900 tracking-tight">${dict.price_call_us}</span>
+              </div>
+
+              <ul class="space-y-2.5 mb-6">
+                ${feats.map(f => `
+                  <li class="flex items-start gap-2 text-xs text-slate-600">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-800 shrink-0 mt-0.5"></i>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <button onclick="navigateTo('kontak', '${srv.title}')" class="w-full py-3 px-5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-md shadow-slate-900/10">
+              <span>${dict.price_consult_btn}</span>
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 6. SERVICE DETAIL MODAL
+    function openServiceModal(serviceId) {
+      const srv = servicesData.find(s => s.id === serviceId);
+      if (!srv) return;
+
+      const modal = document.getElementById('service-modal');
+      const card = document.getElementById('service-modal-card');
+      document.getElementById('modal-srv-badge').textContent = `VOXZ SERVICE • ${srv.num}`;
+      document.getElementById('modal-srv-title').textContent = srv.title;
+      document.getElementById('modal-srv-desc').textContent = currentLang === 'id' ? srv.desc_id : srv.desc_en;
+
+      const feats = currentLang === 'id' ? srv.features_id : srv.features_en;
+      document.getElementById('modal-srv-features').innerHTML = feats.map(f => `
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-order-btn').onclick = () => {
+        closeServiceModal();
+        navigateTo('kontak', srv.title);
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      const card = document.getElementById('service-modal-card');
+      card.classList.add('scale-95', 'opacity-0');
+      card.classList.remove('scale-100', 'opacity-100');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 220);
+    }
+
+    // 7. LANGUAGE SWITCHER (ID / EN PERSISTENT)
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('voxz_lang', lang);
+
+      // Update Toggle Button UI
+      const btnId = document.getElementById('lang-btn-id');
+      const btnEn = document.getElementById('lang-btn-en');
+      if (lang === 'id') {
+        btnId.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm';
+        btnEn.className = 'px-3 py-1.5 rounded-full text-xs font-medium transition-all text-slate-500 hover:text-slate-900';
+      } else {
+        btnEn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm';
+        btnId.className = 'px-3 py-1.5 rounded-full text-xs font-medium transition-all text-slate-500 hover:text-slate-900';
+      }
+
+      // Translate Static Elements
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Re-render Dynamic Sections
+      renderServices();
+      renderPortfolio();
+      renderPricing();
+      lucide.createIcons();
+      triggerRevealObserver();
+      triggerTypingForPage(currentPage);
+    }
+
+    // 8. FUNCTIONAL CONTACT FORM (WHATSAPP & EMAIL REAL REDIRECT)
+    function setSubmitChannel(channel) {
+      submitChannel = channel;
+    }
+
+    function handleProjectSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const service = document.getElementById('input-service').value;
+      const desc = document.getElementById('input-desc').value.trim();
+      const feedback = document.getElementById('form-feedback');
+
+      if (!name || !email || !desc) {
+        feedback.className = 'rounded-2xl p-3.5 text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 block';
+        feedback.textContent = currentLang === 'id'
+          ? 'Mohon lengkapi nama, email, dan deskripsi proyek Anda terlebih dahulu.'
+          : 'Please complete your name, email, and project description first.';
+        return;
+      }
+
+      const formattedMessage = currentLang === 'id'
+        ? `Halo VOXZ (Nauval Satria Fahreza),\n\nSaya ingin berkonsultasi mengenai pembuatan website:\n• Nama: ${name}\n• Email: ${email}\n• Jenis Website: ${service}\n• Deskripsi Proyek:\n${desc}\n\nTerima kasih.`
+        : `Hello VOXZ (Nauval Satria Fahreza),\n\nI would like to consult regarding a website project:\n• Name: ${name}\n• Email: ${email}\n• Website Type: ${service}\n• Project Description:\n${desc}\n\nThank you.`;
+
+      feedback.className = 'rounded-2xl p-3.5 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+
+      if (submitChannel === 'whatsapp') {
+        feedback.textContent = currentLang === 'id'
+          ? 'Mengarahkan Anda ke WhatsApp resmi VOXZ (0831-2500-3012)...'
+          : 'Redirecting you to VOXZ official WhatsApp (0831-2500-3012)...';
+        const waUrl = `https://wa.me/6283125003012?text=${encodeURIComponent(formattedMessage)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        feedback.textContent = currentLang === 'id'
+          ? 'Membuka aplikasi Email Anda menuju nsatriafahreza@gmail.com...'
+          : 'Opening your Email client to nsatriafahreza@gmail.com...';
+        const mailSubject = `Konsultasi Website VOXZ — ${service} (${name})`;
+        const mailUrl = `mailto:nsatriafahreza@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(formattedMessage)}`;
+        window.location.href = mailUrl;
+      }
+    }
+
+    // 9. SCROLL REVEAL & SUBTLE 3D TILT EFFECT
+    function triggerRevealObserver() {
+      const items = document.querySelectorAll('.page-section.active .reveal-item');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(item => observer.observe(item));
+      attachTiltEffect();
+    }
+
+    function attachTiltEffect() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = '';
+        };
+      });
+    }
+
+    // 10. INITIALIZATION ON WINDOW LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      lucide.createIcons();
+      startSplashSequence();
+    });
+  </script>
+</body>
+</html>
+```
